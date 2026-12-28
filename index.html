@@ -4,7 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mikkel Bønnelykke Christensen — Commercial Systems &amp; Automation</title>
-<meta name="description" content="Mikkel Bønnelykke Christensen — Commercial Development Team Lead at Whiteaway Group. Data, automation, and pricing systems across PIM, ERP, and commercial tooling.">
+<meta name="description" content="Mikkel Bønnelykke Christensen — Commercial Development Team Lead at Whiteaway Group. Data pipelines, automation, and AI agents across PIM, ERP, and pricing systems.">
+<link rel="canonical" href="https://mikkelgbc.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mikkelgbc.github.io/">
+<meta property="og:title" content="Mikkel Bønnelykke Christensen — Commercial Systems &amp; Automation">
+<meta property="og:description" content="I build systems that turn product and pricing data into tools a business can run on.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%232B6E6E'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -25,7 +32,7 @@
   }
 
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  a:focus-visible, button:focus-visible, summary:focus-visible{outline:2px solid var(--teal);outline-offset:4px;}
   body{
     margin:0;
     background:var(--paper);
@@ -38,12 +45,13 @@
   ::selection{background:var(--teal);color:var(--paper);}
 
   @media (prefers-reduced-motion: no-preference){
-    .reveal{
+    html{scroll-behavior:smooth;}
+    .js .reveal{
       opacity:0;
       transform:translateY(16px);
       transition:opacity .7s ease, transform .7s ease;
     }
-    .reveal.is-visible{opacity:1;transform:none;}
+    .js .reveal.is-visible{opacity:1;transform:none;}
   }
 
   /* ---------- layout shell ---------- */
@@ -74,9 +82,16 @@
     transition:color .2s ease, border-color .2s ease;
   }
   .nav-links a:hover{color:var(--teal);border-color:var(--teal);}
-  .nav-toggle{display:none;}
-  @media (max-width:680px){
-    .nav-links{display:none;}
+  .nav-toggle{
+    display:none;font-family:var(--mono);font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;
+    color:var(--slate);background:none;border:0;padding:10px 0 10px 16px;margin:-10px 0;cursor:pointer;
+  }
+  @media (max-width:840px){
+    .js .nav-toggle{display:block;}
+    .nav-inner{flex-wrap:wrap;}
+    .nav-links{flex-basis:100%;flex-wrap:wrap;gap:4px 24px;padding-top:12px;}
+    .nav-links a{display:inline-block;padding:8px 0;}
+    .js .nav-links:not(.is-open){display:none;}
   }
 
   /* ---------- hero ---------- */
@@ -96,7 +111,7 @@
   h1.name{
     font-family:var(--serif);
     font-weight:500;
-    font-size:clamp(2.6rem, 6.5vw, 4.6rem);
+    font-size:clamp(2.3rem, 6vw, 3.8rem);
     line-height:1.02;
     margin:0 0 22px;
     letter-spacing:-0.01em;
@@ -121,12 +136,27 @@
   .btn-ghost{border:1px solid var(--line);color:var(--slate);background:transparent;}
   .btn-ghost:hover{border-color:var(--teal);color:var(--teal-deep);transform:translateY(-1px);}
 
-  /* signature: the flow-line motif threading through the page */
-  .flow{
-    position:absolute;right:-40px;top:60px;width:340px;height:340px;
-    opacity:0.55;pointer-events:none;
+  /* portrait, with the flow-line motif running behind it */
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 248px;gap:48px;align-items:center;}
+  .portrait{position:relative;width:248px;height:248px;}
+  .portrait-frame{
+    position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;
+    display:grid;place-items:center;background:#E3E8E4;
+    border:1px solid var(--line);box-shadow:0 0 0 8px var(--paper), 0 0 0 9px var(--teal);
   }
-  @media (max-width:760px){ .flow{display:none;} }
+  .portrait-initials{font-family:var(--serif);font-weight:300;font-size:4rem;color:var(--teal-deep);}
+  .portrait-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .flow{
+    position:absolute;left:50%;top:50%;width:400px;height:400px;
+    transform:translate(-50%,-50%);opacity:.55;pointer-events:none;
+  }
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;gap:40px;}
+    .portrait{order:-1;width:148px;height:148px;margin-left:9px;}
+    .portrait-frame{box-shadow:0 0 0 6px var(--paper), 0 0 0 7px var(--teal);}
+    .portrait-initials{font-size:2.5rem;}
+    .flow{display:none;}
+  }
 
   /* ---------- stat rail ---------- */
   .stat-rail{
@@ -221,11 +251,71 @@
   .earlier-roles{margin-top:8px;}
   .earlier-roles summary{
     cursor:pointer;font-family:var(--mono);font-size:12.5px;color:var(--teal-deep);
-    list-style:none;padding:14px 0;border-top:1px solid var(--line);
+    list-style:none;padding:14px 0 14px 40px;
   }
   .earlier-roles summary::-webkit-details-marker{display:none;}
   .earlier-roles summary::before{content:'→ ';}
   .earlier-roles[open] summary::before{content:'↓ ';}
+
+  /* ---------- projects ---------- */
+  .projects-intro{color:var(--slate);max-width:600px;margin:16px 0 0;}
+  .project h3{
+    font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.2;
+    letter-spacing:-.01em;margin:0 0 12px;
+  }
+  .project p{margin:0 0 14px;color:var(--slate);font-size:.96rem;}
+  .project p strong{color:var(--ink);}
+  .project-kind{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--teal);margin-bottom:12px;
+  }
+  .project-lead{background:var(--ink);color:var(--paper);border-radius:4px;padding:44px;}
+  .project-lead h3{font-size:clamp(1.6rem,3vw,2.1rem);max-width:600px;}
+  .project-lead p{color:#B9C0C7;}
+  .project-lead p strong{color:var(--paper);}
+  .project-lead .project-kind{color:#7FBFBF;}
+  .impact{
+    display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:28px;margin:30px 0;padding:26px 0;
+    border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);
+  }
+  .impact-num{font-family:var(--serif);font-size:2.1rem;line-height:1.1;color:#7FBFBF;margin-bottom:8px;white-space:nowrap;}
+  .impact-label{font-size:.85rem;line-height:1.45;color:#B9C0C7;}
+  .project-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;}
+  .pipeline{display:flex;align-items:stretch;gap:0;list-style:none;margin:18px 0 26px;padding:0;}
+  .pipeline li{
+    flex:1;position:relative;padding:14px 16px;border:1px solid rgba(255,255,255,.22);border-radius:3px;
+    font-weight:600;font-size:.92rem;line-height:1.4;
+  }
+  .pipeline li + li{margin-left:38px;}
+  .pipeline li + li::before{
+    content:'→';position:absolute;left:-29px;top:50%;transform:translateY(-50%);color:#7FBFBF;font-weight:400;
+  }
+  .pipeline span{display:block;font-family:var(--mono);font-size:11px;font-weight:400;color:#B9C0C7;margin-top:3px;}
+  .project-lead .tag{color:#A9D6D6;background:rgba(127,191,191,.14);}
+  .project-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;}
+  .project-card{
+    background:var(--paper-raised);border:1px solid var(--line);border-radius:4px;padding:32px;
+    display:flex;flex-direction:column;
+  }
+  .project-card .role-tags{margin-top:auto;padding-top:8px;}
+  .project .project-result{
+    font-family:var(--serif);font-size:1.18rem;line-height:1.35;color:var(--teal-deep);
+    border-top:1px solid var(--line);padding-top:16px;margin:4px 0 16px;
+  }
+  .project-side{
+    display:grid;grid-template-columns:1fr 1.5fr;gap:12px 40px;margin-top:44px;padding-top:32px;
+    border-top:1px solid var(--line);
+  }
+  @media (max-width:760px){
+    .project-lead{padding:30px 24px;}
+    .impact{grid-template-columns:1fr 1fr;}
+    .impact > :first-child{grid-column:1 / -1;}
+    .project-cols, .project-pair, .project-side{grid-template-columns:1fr;}
+    .project-card{padding:26px 24px;}
+    .pipeline{flex-direction:column;}
+    .pipeline li + li{margin:34px 0 0;}
+    .pipeline li + li::before{content:'↓';left:16px;top:-29px;transform:none;}
+  }
 
   /* ---------- education ---------- */
   .edu-grid{display:grid;gap:0;}
@@ -284,6 +374,45 @@
     font-family:var(--mono);font-size:11.5px;color:#8B939C;
   }
 
+  /* ---------- contact popup ---------- */
+  .contact-dialog{
+    width:min(520px, calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;
+    margin:auto;padding:52px 48px 48px;border:0;border-radius:6px;
+    background:var(--paper);color:var(--ink);box-shadow:0 24px 70px rgba(27,36,48,.35);
+  }
+  .contact-dialog::backdrop{background:rgba(42,38,35,.74);}
+  .contact-dialog h2{
+    font-family:var(--serif);font-weight:300;font-size:2rem;line-height:1.15;
+    letter-spacing:-.01em;margin:0 0 14px;
+  }
+  .dialog-lede{color:var(--slate);margin:0 0 30px;}
+  .dialog-close{
+    position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;background:none;
+    color:var(--slate);font:400 26px/1 var(--sans);cursor:pointer;border-radius:4px;
+  }
+  .dialog-close:hover{color:var(--teal-deep);}
+  .dialog-row{
+    display:flex;align-items:center;gap:16px;margin-top:12px;padding:16px 20px;min-height:57px;
+    background:#EEEDE8;border:1px solid var(--line);border-radius:4px;
+    text-decoration:none;transition:border-color .18s ease, background .18s ease;
+  }
+  .dialog-row:hover{border-color:var(--teal);background:var(--paper-raised);}
+  .dialog-row:focus-visible{outline-offset:2px;}
+  .dialog-label{
+    flex:0 0 76px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--slate);
+  }
+  .dialog-value{font-size:.95rem;font-weight:500;overflow-wrap:anywhere;}
+  @media (prefers-reduced-motion: no-preference){
+    .contact-dialog[open]{animation:dialog-in .22s ease-out;}
+    @keyframes dialog-in{from{opacity:0;transform:translateY(12px);}}
+  }
+  @media (max-width:500px){
+    .contact-dialog{padding:48px 24px 28px;}
+    .dialog-row{flex-direction:column;align-items:flex-start;gap:2px;padding:13px 16px;}
+    .dialog-label{flex:none;}
+  }
+
   @media (max-width:680px){
     header.hero{padding:90px 0 64px;}
     section{padding:64px 0;}
@@ -296,9 +425,11 @@
 <nav>
   <div class="nav-inner">
     <a href="#hero" class="nav-mark"><span class="dot"></span>Mikkel Bønnelykke Christensen</a>
-    <ul class="nav-links">
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    <ul class="nav-links" id="nav-links">
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -307,25 +438,34 @@
 </nav>
 
 <header class="hero" id="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div>
     <p class="hero-eyebrow">Commercial systems · data · automation</p>
     <h1 class="name">Mikkel Bønnelykke<br><em>Christensen</em></h1>
     <p class="hero-role">Commercial Development Team Lead, driving scalable commercial growth through data &amp; automation</p>
-    <p class="hero-lede">I build the infrastructure that turns messy product and pricing data into systems people can actually run a business on — across PIM, ERP, and pricing engines, in Aarhus, Denmark.</p>
+    <p class="hero-lede">I build the infrastructure that turns messy product and pricing data into systems people can actually run a business on — across PIM, ERP, and pricing engines, and now with AI agents too.</p>
     <div class="hero-cta">
-      <a href="#experience" class="btn btn-primary">See the work →</a>
-      <a href="mailto:mikkelgbc@gmail.com" class="btn btn-ghost">Get in touch</a>
+      <a href="#projects" class="btn btn-primary">See the work →</a>
+      <a href="mailto:mikkelgbc@gmail.com" class="btn btn-ghost" data-contact-open aria-haspopup="dialog">Get in touch</a>
+    </div>
+    </div>
+    <div class="portrait">
+      <svg class="flow" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="40" cy="60" r="4" fill="#2B6E6E"/>
+        <circle cx="150" cy="40" r="4" fill="#2B6E6E" opacity="0.6"/>
+        <circle cx="240" cy="110" r="4" fill="#2B6E6E"/>
+        <circle cx="120" cy="160" r="4" fill="#2B6E6E" opacity="0.5"/>
+        <circle cx="230" cy="220" r="4" fill="#2B6E6E"/>
+        <circle cx="60" cy="240" r="4" fill="#2B6E6E" opacity="0.6"/>
+        <path d="M40 60 L150 40 L240 110 L120 160 L230 220 L60 240" stroke="#2B6E6E" stroke-width="1" opacity="0.35"/>
+      </svg>
+      <!-- PROFILE PHOTO: save a square photo (500x500 px or larger) as profile.jpg next to index.html. Until then, the initials show. -->
+      <div class="portrait-frame">
+        <span class="portrait-initials" aria-hidden="true">MBC</span>
+        <img src="profile.jpg" alt="Mikkel Bønnelykke Christensen" onerror="this.remove()">
+      </div>
     </div>
   </div>
-  <svg class="flow" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <circle cx="40" cy="60" r="4" fill="#2B6E6E"/>
-    <circle cx="150" cy="40" r="4" fill="#2B6E6E" opacity="0.6"/>
-    <circle cx="240" cy="110" r="4" fill="#2B6E6E"/>
-    <circle cx="120" cy="160" r="4" fill="#2B6E6E" opacity="0.5"/>
-    <circle cx="230" cy="220" r="4" fill="#2B6E6E"/>
-    <circle cx="60" cy="240" r="4" fill="#2B6E6E" opacity="0.6"/>
-    <path d="M40 60 L150 40 L240 110 L120 160 L230 220 L60 240" stroke="#2B6E6E" stroke-width="1" opacity="0.35"/>
-  </svg>
 </header>
 
 <div class="stat-rail">
@@ -333,11 +473,11 @@
     <div class="stat-grid">
       <div class="stat">
         <div class="stat-num">5+</div>
-        <div class="stat-label">Years in commercial data &amp; automation, Whiteaway Group</div>
+        <div class="stat-label">Years in supply chain &amp; commercial data, Salling Group and Whiteaway Group</div>
       </div>
       <div class="stat">
-        <div class="stat-num">4</div>
-        <div class="stat-label">Core languages — R, VBA, SQL, Python — used in production tooling</div>
+        <div class="stat-num">6,000+</div>
+        <div class="stat-label">SKUs enriched automatically from Tradeplace and Icecat</div>
       </div>
       <div class="stat">
         <div class="stat-num">11+</div>
@@ -345,7 +485,7 @@
       </div>
       <div class="stat">
         <div class="stat-num">★</div>
-        <div class="stat-label">Effort of the Month, Whiteaway Group</div>
+        <div class="stat-label">Effort of the Month, Whiteaway Group, April 2025</div>
       </div>
     </div>
   </div>
@@ -359,9 +499,10 @@
     </div>
     <div class="about-grid">
       <div class="about-text reveal">
-        <p>I specialize in <strong>data analysis, process optimization, and stakeholder management</strong> — but what I actually spend my time doing is building the tools that make those things possible. Pricing engines, PIM pipelines, ERP integrations: systems that quietly do the routine work so people can focus on the decisions that matter.</p>
-        <p>My approach is rooted in <strong>Design Thinking</strong> — understand what the user actually needs, generate ideas, prototype fast, test with the people who'll use it. As my own project manager on most of what I build, I've learned to work closely with stakeholders across Commercial, Sales, and B2B, translating complex datasets and SQL insights into tools non-technical teams can trust.</p>
-        <p>I'm continually pulled toward new tools and technologies — most of what I know about automation and modern tooling, I taught myself, and I still spend my free time doing exactly that.</p>
+        <p>I specialize in <strong>data analysis, process optimization, and stakeholder management</strong> — but what I actually spend my time doing is building the tools that make those things possible. Pricing engines, PIM pipelines, ERP integrations: systems that quietly do the routine work so people can focus on the decisions that matter. One of them cut the time to create and enrich a product from <strong>20 minutes to 20 seconds</strong>.</p>
+        <p>My approach is rooted in <strong>Design Thinking</strong> — understand what the user actually needs, generate ideas, prototype fast, test with the people who'll use it. As a team lead I set the technical direction, decide what we build first, and coach a team of specialists, working closely with Commercial, Sales, and B2B to turn complex data into tools non-technical teams can trust.</p>
+        <p>My background is in <strong>supply chain</strong>. Before Whiteaway Group I built Goods Flow models at Salling Group, and my master's focused on machine learning for forecasting.</p>
+        <p>I taught myself most of what I know about automation, and I'm still at it. Lately that means <strong>AI agents</strong>: I built the MCP server two of our teams use to work with product data, and in my free time, a bot that roasts my Fantasy Premier League group after every round.</p>
       </div>
       <div class="about-side reveal">
         <div class="side-item">
@@ -374,11 +515,11 @@
         </div>
         <div class="side-item">
           <div class="side-label">Core toolkit</div>
-          <div class="side-value">R · VBA · SQL · Python · Power Query · Power Automate</div>
+          <div class="side-value">R · Python · SQL · VBA · Power Query · Power Automate · Claude Code · APIs / MCPs</div>
         </div>
         <div class="side-item">
           <div class="side-label">Systems</div>
-          <div class="side-value">Pimberly (PIM) · PriceEdge · Icecat · EPREL · ERP</div>
+          <div class="side-value">Pimberly (PIM) · PriceEdge · Tradeplace · Icecat · EPREL · ERP</div>
         </div>
         <div class="side-item">
           <div class="side-label">Languages</div>
@@ -408,9 +549,11 @@
           <li>Own and evolve the architecture across Automation, Tooling, and PIM, keeping systems scalable and aligned with business growth</li>
           <li>Establish and optimize the commercial "engine room," enabling data-driven pricing and automated workflows across all commercial functions</li>
           <li>Act as the technical bridge between data and business, translating complex datasets and SQL insights into tools decision-makers can use</li>
+          <li>Drive integration and data flows across systems, and lead the development of internal tools that improve pricing execution and reduce manual work</li>
+          <li>Built an MCP server for Pimberly that lets the Commercial Excellence and Product Content teams look up and update product data through AI agents</li>
         </ul>
         <div class="role-tags">
-          <span class="tag">Architecture</span><span class="tag">Team Leadership</span><span class="tag">PIM</span><span class="tag">Pricing Systems</span>
+          <span class="tag">Architecture</span><span class="tag">Team Leadership</span><span class="tag">PIM</span><span class="tag">Pricing Systems</span><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">AI Agents</span>
         </div>
       </div>
 
@@ -421,7 +564,7 @@
         </div>
         <div class="role-company">Whiteaway Group <span>· Aarhus, Denmark</span></div>
         <ul>
-          <li>Owned and optimized the PIM ecosystem and content automation, including API/FTP integrations and large-scale product enrichment (e.g., Icecat via Python)</li>
+          <li>Owned and optimized the PIM ecosystem and automated product enrichment from Tradeplace and Icecat with Python, covering 6,000+ SKUs and cutting the time per product from 20 minutes to 20 seconds</li>
           <li>Responsible for dynamic pricing in PriceEdge; developed multiple markup models enabling competitive, rule-based pricing across categories, brands, and segments</li>
           <li>Built and maintained internal tooling (Excel/VBA, SQL, R, Power Automate) connecting ERP, PIM, and forecast &amp; replenishment systems</li>
         </ul>
@@ -430,12 +573,13 @@
           <ul>
             <li>Developed a B2B platform for assortment visibility, segment-based pricing, and order/offer management</li>
             <li>Automated commercial workflows and data flows across systems using Python, R, VBA, and SQL</li>
-            <li>Built campaign planning and collaboration tools, improving coordination between Commercial, Sales, and Marketing</li>
-            <li>Recognized with "Effort of the Month" and multiple nominations</li>
+            <li>Built campaign planning and collaboration tools, improving coordination between Commercial, Sales, and Marketing while ensuring legal compliance</li>
+            <li>Replaced a manual campaign upload that took several hours every Sunday with self-service updates that go live in 5–15 minutes</li>
+            <li>Recognized with "Effort of the Month" (April 2025) and multiple nominations</li>
           </ul>
         </details>
         <div class="role-tags">
-          <span class="tag">PriceEdge</span><span class="tag">Python</span><span class="tag">Icecat</span><span class="tag">B2B Platform</span>
+          <span class="tag">PriceEdge</span><span class="tag">Python</span><span class="tag">Tradeplace</span><span class="tag">Icecat</span><span class="tag">B2B Platform</span>
         </div>
       </div>
 
@@ -456,7 +600,7 @@
       </div>
 
       <details class="earlier-roles reveal">
-        <summary>Earlier roles (2018 — 2022)</summary>
+        <summary>Earlier roles (2021 — 2022)</summary>
         <div class="timeline" style="margin-top:20px;">
           <div class="role">
             <div class="role-top">
@@ -465,30 +609,9 @@
             </div>
             <div class="role-company">Salling Group <span>· Aarhus, Denmark</span></div>
             <ul>
-              <li>Progressed through Intern, Interim Supply Chain Coordinator, and Student Assistant roles while completing a Master's Thesis in Machine Learning</li>
+              <li>Progressed through Intern, Interim Supply Chain Coordinator, and Student Assistant roles, the last while writing a Master's Thesis in Machine Learning</li>
               <li>Managed Goods Flow and out-of-stock resolution for the Computer category across Føtex, Bilka, and BR, in-store and e-commerce</li>
-              <li>Built a data-driven heuristic allocation model for outdoor plants to reduce waste and lost sales</li>
-            </ul>
-          </div>
-          <div class="role">
-            <div class="role-top">
-              <span class="role-title">Student Assistant</span>
-              <span class="role-date">Jan 2021 — Aug 2021</span>
-            </div>
-            <div class="role-company">Expedit <span>· Hadsten, Denmark</span></div>
-            <ul>
-              <li>Maintained planning data — orders, allocation, master data, parameters — in Aspect4; built a VBA sourcing simulation model</li>
-              <li>Designed Excel RFQ templates and ran an internal Excel course on VLOOKUP, pivot tables, and practical tips</li>
-            </ul>
-          </div>
-          <div class="role">
-            <div class="role-top">
-              <span class="role-title">Instructor in Corporate Finance</span>
-              <span class="role-date">Sep 2018 — Jan 2019</span>
-            </div>
-            <div class="role-company">Syddansk Universitet <span>· Region Syddanmark, Denmark</span></div>
-            <ul>
-              <li>Taught theory and assignment support to fellow students and proofread exam papers; rated above the prior year's cohort for preparation and clarity</li>
+              <li>Built a data-driven heuristic allocation model for outdoor plants, aimed at reducing waste and lost sales</li>
             </ul>
           </div>
         </div>
@@ -497,7 +620,68 @@
   </div>
 </section>
 
-<section id="education">
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="section-kicker">Selected projects</p>
+      <h2 class="section-title">Hours of manual work, <em>automated</em></h2>
+      <p class="projects-intro">Three systems I built at Whiteaway Group to take repetitive work off people's desks, and one I built for fun.</p>
+    </div>
+
+    <article class="project project-lead reveal">
+      <div class="project-kind">Product data automation</div>
+      <h3>Product data that fills itself in</h3>
+      <p>Product data was already available from suppliers and content platforms, but we were still creating and enriching products by hand. I built the integrations that fetch it and feed it into our PIM automatically.</p>
+      <div class="impact">
+        <div><div class="impact-num">20 min → 20 sec</div><div class="impact-label">Average time to create and enrich one product</div></div>
+        <div><div class="impact-num">6,000+</div><div class="impact-label">SKUs enriched through the integrations</div></div>
+        <div><div class="impact-num">Nightly</div><div class="impact-label">Runs on every newly created SKU</div></div>
+      </div>
+      <ol class="pipeline" aria-label="How the data flows">
+        <li>Tradeplace + Icecat<span>FTP &amp; API · XML &amp; JSON</span></li>
+        <li>Python<span>ETL engine</span></li>
+        <li>Pimberly<span>PIM</span></li>
+      </ol>
+      <div class="project-cols">
+        <p><strong>How it runs.</strong> New SKUs are enriched every night. At weekends, a full run picks up anything that changed at the source, and a monthly run refreshes everything regardless.</p>
+        <p><strong>What changed.</strong> Products now carry more specifications than before, with fewer mistakes and typos, and colleagues no longer spend their time copying data that already exists.</p>
+      </div>
+      <div class="role-tags"><span class="tag">Python</span><span class="tag">ETL</span><span class="tag">API / FTP</span><span class="tag">XML / JSON</span><span class="tag">Pimberly</span><span class="tag">Tradeplace</span><span class="tag">Icecat</span></div>
+    </article>
+
+    <div class="project-pair">
+      <article class="project project-card reveal">
+        <div class="project-kind">AI agents</div>
+        <h3>MCP servers that let AI work in our systems</h3>
+        <p>Looking up a product meant opening the PIM. Filling a gap meant searching online and typing it in. I used API documentation and Claude to build an MCP server for Pimberly, so an AI agent can do both.</p>
+        <p>A second server, for our internal pricing services, is a working proof of concept.</p>
+        <p class="project-result">Used by the Commercial Excellence and Product Content teams to look up products, research missing data online, and update the PIM from a chat.</p>
+        <div class="role-tags"><span class="tag">MCP</span><span class="tag">Claude</span><span class="tag">Pimberly API</span><span class="tag">Pricing API</span></div>
+      </article>
+      <article class="project project-card reveal">
+        <div class="project-kind">Process automation</div>
+        <h3>Giving a leader their Sundays back</h3>
+        <p>Every Sunday, a leader in Commercial Excellence spent several hours uploading the week's campaign changes by hand, file by file.</p>
+        <p>I automated the flow from our Excel-based campaign tool into the system, so the people who plan the campaigns can upload their own changes whenever they're ready.</p>
+        <p class="project-result">Changes are live within 5–15 minutes instead of waiting for Sunday, and the weekly manual upload is gone.</p>
+        <div class="role-tags"><span class="tag">Power Automate</span><span class="tag">Excel / VBA</span><span class="tag">Campaign Planning</span></div>
+      </article>
+    </div>
+
+    <article class="project project-side reveal">
+      <div>
+        <div class="project-kind">Just for fun</div>
+        <h3>The Fantasy Premier League pundit nobody asked for</h3>
+      </div>
+      <div>
+        <p>After every round, Power Automate pulls results, standings, and fixtures from the Fantasy Premier League API. A GPT model turns them into a match report full of banter and emojis, then posts it to our Teams chat. It's still running, and all eight managers in our draft league are fair game.</p>
+        <div class="role-tags"><span class="tag">Power Automate</span><span class="tag">FPL API</span><span class="tag">GPT</span><span class="tag">Teams</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="education" style="border-top:1px solid var(--line);">
   <div class="wrap">
     <div class="section-head reveal">
       <p class="section-kicker">Academic background</p>
@@ -509,7 +693,7 @@
         <div>
           <div class="edu-degree">Cand.merc., Operations &amp; Supply Chain Analytics</div>
           <div class="edu-school">Aarhus BSS — Aarhus University</div>
-          <div class="edu-desc">Master's thesis in Machine Learning applied to operational forecasting and decision-making.</div>
+          <div class="edu-desc">Master's thesis: “Sales Forecasting of Outdoor Plants at Netto: A Machine Learning Approach.”</div>
         </div>
       </div>
       <div class="edu-item">
@@ -517,7 +701,7 @@
         <div>
           <div class="edu-degree">BSc. Economics and Business Administration</div>
           <div class="edu-school">Syddansk Universitet — International Business</div>
-          <div class="edu-desc">Core business and economics foundation with an international focus.</div>
+          <div class="edu-desc">Bachelor's thesis: “Strategic Alliances in the Airline Industry.”</div>
         </div>
       </div>
       <div class="edu-item">
@@ -551,13 +735,15 @@
         <div class="skill-list">
           <span class="skill-pill">Power Automate</span><span class="skill-pill">Power Query</span>
           <span class="skill-pill">Excel (Advanced)</span>
+          <span class="skill-pill">ETL Pipelines</span><span class="skill-pill">APIs / MCPs</span>
+          <span class="skill-pill">AI Agents</span><span class="skill-pill">Claude Code</span>
         </div>
       </div>
       <div class="skill-card">
         <div class="skill-cat">Commercial systems</div>
         <div class="skill-list">
           <span class="skill-pill">Pimberly (PIM)</span><span class="skill-pill">PriceEdge</span>
-          <span class="skill-pill">Icecat</span><span class="skill-pill">EPREL</span><span class="skill-pill">ERP</span>
+          <span class="skill-pill">Tradeplace</span><span class="skill-pill">Icecat</span><span class="skill-pill">EPREL</span><span class="skill-pill">ERP</span>
         </div>
       </div>
       <div class="skill-card">
@@ -577,8 +763,8 @@
       <div class="skill-card">
         <div class="skill-cat">Certifications &amp; languages</div>
         <div class="skill-list">
-          <span class="skill-pill">Data Science Cert. (Mod. 1–6)</span>
-          <span class="skill-pill">Danish — Native</span><span class="skill-pill">English — Fluent</span>
+          <span class="skill-pill">Harvard Online: Data Science, Modules 1–6 (2023)</span>
+          <span class="skill-pill">Danish — Native</span><span class="skill-pill">English — Full professional</span>
         </div>
       </div>
     </div>
@@ -604,6 +790,14 @@
   </div>
 </footer>
 
+<dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
+  <button class="dialog-close" type="button" aria-label="Close">×</button>
+  <h2 id="contact-dialog-title">Get In Touch</h2>
+  <p class="dialog-lede">Open to conversations about commercial data, automation, and building tools that hold up in production.</p>
+  <a class="dialog-row" href="mailto:mikkelgbc@gmail.com"><span class="dialog-label">Email</span><span class="dialog-value">mikkelgbc@gmail.com</span></a>
+  <a class="dialog-row" href="https://www.linkedin.com/in/mikkelbonnelykke" target="_blank" rel="noopener"><span class="dialog-label">LinkedIn</span><span class="dialog-value">in/mikkelbonnelykke</span></a>
+</dialog>
+
 <script>
   const els = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -618,6 +812,32 @@
     els.forEach(el => io.observe(el));
   } else {
     els.forEach(el => el.classList.add('is-visible'));
+  }
+
+  // Mobile menu
+  const navToggle = document.querySelector('.nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  const setMenu = (open) => {
+    navLinks.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.textContent = open ? 'Close' : 'Menu';
+  };
+  navToggle.addEventListener('click', () => setMenu(!navLinks.classList.contains('is-open')));
+  navLinks.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+
+  // Contact popup (without dialog support, the button stays a normal email link)
+  const dialog = document.getElementById('contact-dialog');
+  if (typeof dialog.showModal === 'function') {
+    document.querySelectorAll('[data-contact-open]').forEach(btn => {
+      btn.addEventListener('click', (e) => { e.preventDefault(); dialog.showModal(); });
+    });
+    dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    // Close on a click outside the card
+    dialog.addEventListener('click', (e) => {
+      if (e.target !== dialog) return;
+      const b = dialog.getBoundingClientRect();
+      if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) dialog.close();
+    });
   }
 </script>
 
