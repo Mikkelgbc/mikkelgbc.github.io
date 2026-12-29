@@ -14,7 +14,7 @@
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#1B2430;
@@ -178,6 +178,10 @@
     .stat{border-left:none;padding-left:0;}
     .stat:nth-child(2n){padding-left:22px;border-left:1px solid var(--line-soft);}
   }
+  @media (max-width:360px){
+    .stat{padding-right:12px;}
+    .stat-num{font-size:1.75rem;}
+  }
 
   /* ---------- section scaffolding ---------- */
   section, header.hero, footer{scroll-margin-top:76px;}
@@ -230,6 +234,7 @@
     font-size:.9rem;color:var(--teal-deep);font-weight:600;margin-bottom:12px;
   }
   .role-company span{color:var(--slate-soft);font-weight:400;}
+  .role-award{font-family:var(--mono);font-size:12px;color:var(--teal-deep);margin:-4px 0 14px;}
   .role ul{margin:0;padding-left:18px;color:var(--slate);font-size:.94rem;}
   .role li{margin-bottom:7px;}
   .role li:last-child{margin-bottom:0;}
@@ -333,7 +338,9 @@
   }
 
   /* ---------- skills ---------- */
-  .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+  .skills-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:30px;}
+  .skills-grid > *{grid-column:span 2;}
+  .skills-grid > :nth-child(n+4){grid-column:span 3;}
   .skill-card{
     background:var(--paper-raised);border:1px solid var(--line-soft);
     padding:26px 24px;border-radius:3px;
@@ -347,8 +354,14 @@
     font-size:.84rem;color:var(--ink);background:var(--paper);
     border:1px solid var(--line-soft);padding:5px 11px;border-radius:20px;
   }
-  @media (max-width:760px){ .skills-grid{grid-template-columns:1fr 1fr;} }
-  @media (max-width:500px){ .skills-grid{grid-template-columns:1fr;} }
+  @media (max-width:760px){
+    .skills-grid > *, .skills-grid > :nth-child(n+4){grid-column:span 3;}
+    .skills-grid > :last-child{grid-column:1 / -1;}
+  }
+  @media (max-width:500px){
+    .skills-grid{grid-template-columns:1fr;}
+    .skills-grid > *, .skills-grid > :nth-child(n+4), .skills-grid > :last-child{grid-column:auto;}
+  }
 
   /* ---------- footer / contact ---------- */
   footer{
@@ -443,7 +456,7 @@
     <p class="hero-eyebrow">Commercial systems · data · automation</p>
     <h1 class="name">Mikkel Bønnelykke<br><em>Christensen</em></h1>
     <p class="hero-role">Commercial Development Team Lead, driving scalable commercial growth through data &amp; automation</p>
-    <p class="hero-lede">I build the infrastructure that turns messy product and pricing data into systems people can actually run a business on — across PIM, ERP, and pricing engines, and now with AI agents too.</p>
+    <p class="hero-lede">I build the infrastructure that turns messy product and pricing data into systems people can actually run a business on, across PIM, ERP, and pricing engines. Now with AI agents too.</p>
     <div class="hero-cta">
       <a href="#projects" class="btn btn-primary">See the work →</a>
       <a href="mailto:mikkelgbc@gmail.com" class="btn btn-ghost" data-contact-open aria-haspopup="dialog">Get in touch</a>
@@ -472,20 +485,20 @@
   <div class="wrap">
     <div class="stat-grid">
       <div class="stat">
-        <div class="stat-num">5+</div>
-        <div class="stat-label">Years in supply chain &amp; commercial data, Salling Group and Whiteaway Group</div>
+        <div class="stat-num">60×</div>
+        <div class="stat-label">Faster product creation and enrichment, from 20 minutes to 20 seconds</div>
       </div>
       <div class="stat">
         <div class="stat-num">6,000+</div>
         <div class="stat-label">SKUs enriched automatically from Tradeplace and Icecat</div>
       </div>
       <div class="stat">
-        <div class="stat-num">11+</div>
-        <div class="stat-label">Storefronts supported across PIM &amp; pricing systems</div>
+        <div class="stat-num">200M+</div>
+        <div class="stat-label">DKK stock reduction at Salling Group, supported by my analyses, tools, and reports</div>
       </div>
       <div class="stat">
-        <div class="stat-num">★</div>
-        <div class="stat-label">Effort of the Month, Whiteaway Group, April 2025</div>
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Years in supply chain and commercial data</div>
       </div>
     </div>
   </div>
@@ -495,14 +508,14 @@
   <div class="wrap">
     <div class="section-head reveal">
       <p class="section-kicker">Who I am</p>
-      <h2 class="section-title">Where <em>data</em> meets the P&amp;L</h2>
+      <h2 class="section-title">I build the <em>tools</em> behind the <em>decisions</em></h2>
     </div>
     <div class="about-grid">
       <div class="about-text reveal">
-        <p>I specialize in <strong>data analysis, process optimization, and stakeholder management</strong> — but what I actually spend my time doing is building the tools that make those things possible. Pricing engines, PIM pipelines, ERP integrations: systems that quietly do the routine work so people can focus on the decisions that matter. One of them cut the time to create and enrich a product from <strong>20 minutes to 20 seconds</strong>.</p>
-        <p>My approach is rooted in <strong>Design Thinking</strong> — understand what the user actually needs, generate ideas, prototype fast, test with the people who'll use it. As a team lead I set the technical direction, decide what we build first, and coach a team of specialists, working closely with Commercial, Sales, and B2B to turn complex data into tools non-technical teams can trust.</p>
-        <p>My background is in <strong>supply chain</strong>. Before Whiteaway Group I built Goods Flow models at Salling Group, and my master's focused on machine learning for forecasting.</p>
-        <p>I taught myself most of what I know about automation, and I'm still at it. Lately that means <strong>AI agents</strong>: I built the MCP server two of our teams use to work with product data, and in my free time, a bot that roasts my Fantasy Premier League group after every round.</p>
+        <p>I specialize in <strong>product data, pricing, and automation</strong>. I build the pipelines, integrations, and AI agents that quietly handle the routine work, so people can focus on the decisions that matter. One of those pipelines cut the time to create and enrich a product from <strong>20 minutes to 20 seconds</strong>.</p>
+        <p>I start with the people who'll use the tool: find out what they need, prototype fast, and test it with them. That's <strong>Design Thinking</strong> in practice, and it's also how I lead. I set the technical direction, decide what we build first, and coach a team of specialists, working closely with Commercial, Sales, and B2B.</p>
+        <p>My background is in <strong>supply chain</strong>. Before Whiteaway Group, I built Excel models at Salling Group to keep goods flowing to the stores, and I wrote my master's thesis on forecasting sales with machine learning.</p>
+        <p>Most of what I know about automation is self-taught, and I'm still learning. Lately that means <strong>AI</strong>: two of our teams now look up and update product data through an AI connection I built, and in my free time I made a bot that roasts my Fantasy Premier League group after every round.</p>
       </div>
       <div class="about-side reveal">
         <div class="side-item">
@@ -515,15 +528,20 @@
         </div>
         <div class="side-item">
           <div class="side-label">Core toolkit</div>
-          <div class="side-value">R · Python · SQL · VBA · Power Query · Power Automate · Claude Code · APIs / MCPs</div>
+          <div class="side-value">Python · SQL · R · VBA · Power Automate · APIs</div>
+        </div>
+        <div class="side-item">
+          <div class="side-label">Building with AI</div>
+          <div class="side-value">Claude Code · MCP servers · Custom skills · Browser automation · Scheduled tasks</div>
         </div>
         <div class="side-item">
           <div class="side-label">Systems</div>
-          <div class="side-value">Pimberly (PIM) · PriceEdge · Tradeplace · Icecat · EPREL · ERP</div>
+          <div class="side-value">Product data (Pimberly) · Content platforms (Icecat, Tradeplace) · Pricing (PriceEdge) · ERP (SAP, NAV)</div>
         </div>
         <div class="side-item">
           <div class="side-label">Languages</div>
-          <div class="side-value">Danish — Native · English — Full professional</div>
+          <div class="side-value">Native in Danish</div>
+          <div class="side-value">Fluent in English</div>
         </div>
       </div>
     </div>
@@ -545,12 +563,11 @@
         </div>
         <div class="role-company">Whiteaway Group <span>· Aarhus, Denmark</span></div>
         <ul>
-          <li>Set the technical direction for the team, prioritizing development efforts and coaching specialists to deliver high-value business solutions</li>
-          <li>Own and evolve the architecture across Automation, Tooling, and PIM, keeping systems scalable and aligned with business growth</li>
-          <li>Establish and optimize the commercial "engine room," enabling data-driven pricing and automated workflows across all commercial functions</li>
-          <li>Act as the technical bridge between data and business, translating complex datasets and SQL insights into tools decision-makers can use</li>
-          <li>Drive integration and data flows across systems, and lead the development of internal tools that improve pricing execution and reduce manual work</li>
-          <li>Built an MCP server for Pimberly that lets the Commercial Excellence and Product Content teams look up and update product data through AI agents</li>
+          <li>Set the technical direction, prioritize development, and coach a team of specialists</li>
+          <li>Own the architecture across automation, tooling, and PIM, keeping systems scalable as the business grows</li>
+          <li>Lead the development of internal tools and data flows that enable data-driven pricing and reduce manual work across commercial functions</li>
+          <li>Built MCP servers and custom skills that let the Commercial Excellence and Product Content teams look up and update product data through AI agents</li>
+          <li>Introduced the team to working with AI, including an internal session on how to use Claude and write custom skills</li>
         </ul>
         <div class="role-tags">
           <span class="tag">Architecture</span><span class="tag">Team Leadership</span><span class="tag">PIM</span><span class="tag">Pricing Systems</span><span class="tag">Python</span><span class="tag">MCP</span><span class="tag">AI Agents</span>
@@ -563,6 +580,7 @@
           <span class="role-date">Mar 2024 — May 2026</span>
         </div>
         <div class="role-company">Whiteaway Group <span>· Aarhus, Denmark</span></div>
+        <div class="role-award">★ Effort of the Month, April 2025, plus multiple nominations</div>
         <ul>
           <li>Owned and optimized the PIM ecosystem and automated product enrichment from Tradeplace and Icecat with Python, covering 6,000+ SKUs and cutting the time per product from 20 minutes to 20 seconds</li>
           <li>Responsible for dynamic pricing in PriceEdge; developed multiple markup models enabling competitive, rule-based pricing across categories, brands, and segments</li>
@@ -575,7 +593,6 @@
             <li>Automated commercial workflows and data flows across systems using Python, R, VBA, and SQL</li>
             <li>Built campaign planning and collaboration tools, improving coordination between Commercial, Sales, and Marketing while ensuring legal compliance</li>
             <li>Replaced a manual campaign upload that took several hours every Sunday with self-service updates that go live in 5–15 minutes</li>
-            <li>Recognized with "Effort of the Month" (April 2025) and multiple nominations</li>
           </ul>
         </details>
         <div class="role-tags">
@@ -590,12 +607,13 @@
         </div>
         <div class="role-company">Salling Group <span>· Aarhus, Denmark</span></div>
         <ul>
-          <li>Developed, maintained, and optimized Excel models used in Goods Flow processes to analyze data and inform decisions</li>
-          <li>Conducted ad-hoc analytical tasks, generating reports and actionable recommendations</li>
-          <li>Supported cross-organizational projects through data analysis, tool development, and presentations</li>
+          <li>Supported Commercial in reducing stock by more than DKK 200 million, providing the analyses and reports behind their decisions</li>
+          <li>Built tools that kept master data correct, so automatic ordering to the stores could run reliably</li>
+          <li>Built tools to track FOB orders and keep their ERP data accurate, helping deliveries arrive on time and preventing out-of-stocks</li>
+          <li>Automated the stock, sales, and out-of-stock reports used by executives and several departments</li>
         </ul>
         <div class="role-tags">
-          <span class="tag">Excel / VBA</span><span class="tag">Goods Flow</span>
+          <span class="tag">Excel / VBA</span><span class="tag">R &amp; SQL</span><span class="tag">Master Data</span><span class="tag">ERP</span><span class="tag">Reporting</span>
         </div>
       </div>
 
@@ -643,7 +661,7 @@
         <li>Pimberly<span>PIM</span></li>
       </ol>
       <div class="project-cols">
-        <p><strong>How it runs.</strong> New SKUs are enriched every night. At weekends, a full run picks up anything that changed at the source, and a monthly run refreshes everything regardless.</p>
+        <p><strong>How it runs.</strong> New SKUs are enriched every night. On weekends, a full run picks up anything that changed at the source, and a monthly run refreshes everything regardless.</p>
         <p><strong>What changed.</strong> Products now carry more specifications than before, with fewer mistakes and typos, and colleagues no longer spend their time copying data that already exists.</p>
       </div>
       <div class="role-tags"><span class="tag">Python</span><span class="tag">ETL</span><span class="tag">API / FTP</span><span class="tag">XML / JSON</span><span class="tag">Pimberly</span><span class="tag">Tradeplace</span><span class="tag">Icecat</span></div>
@@ -654,9 +672,9 @@
         <div class="project-kind">AI agents</div>
         <h3>MCP servers that let AI work in our systems</h3>
         <p>Looking up a product meant opening the PIM. Filling a gap meant searching online and typing it in. I used API documentation and Claude to build an MCP server for Pimberly, so an AI agent can do both.</p>
-        <p>A second server, for our internal pricing services, is a working proof of concept.</p>
+        <p>I also connected EPREL, the EU's energy label database, and wrote skills that teach the AI how our pricing and product data tools work.</p>
         <p class="project-result">Used by the Commercial Excellence and Product Content teams to look up products, research missing data online, and update the PIM from a chat.</p>
-        <div class="role-tags"><span class="tag">MCP</span><span class="tag">Claude</span><span class="tag">Pimberly API</span><span class="tag">Pricing API</span></div>
+        <div class="role-tags"><span class="tag">MCP</span><span class="tag">Claude</span><span class="tag">Pimberly API</span><span class="tag">EPREL</span><span class="tag">Custom Skills</span></div>
       </article>
       <article class="project project-card reveal">
         <div class="project-kind">Process automation</div>
@@ -675,7 +693,7 @@
       </div>
       <div>
         <p>After every round, Power Automate pulls results, standings, and fixtures from the Fantasy Premier League API. A GPT model turns them into a match report full of banter and emojis, then posts it to our Teams chat. It's still running, and all eight managers in our draft league are fair game.</p>
-        <div class="role-tags"><span class="tag">Power Automate</span><span class="tag">FPL API</span><span class="tag">GPT</span><span class="tag">Teams</span></div>
+        <div class="role-tags"><span class="tag">Power Automate</span><span class="tag">FPL API</span><span class="tag">Microsoft Teams</span></div>
       </div>
     </article>
   </div>
@@ -691,7 +709,7 @@
       <div class="edu-item">
         <div class="edu-date">2020 — 2022</div>
         <div>
-          <div class="edu-degree">Cand.merc., Operations &amp; Supply Chain Analytics</div>
+          <div class="edu-degree">MSc (cand.merc.), Operations &amp; Supply Chain Analytics</div>
           <div class="edu-school">Aarhus BSS — Aarhus University</div>
           <div class="edu-desc">Master's thesis: “Sales Forecasting of Outdoor Plants at Netto: A Machine Learning Approach.”</div>
         </div>
@@ -699,16 +717,16 @@
       <div class="edu-item">
         <div class="edu-date">2016 — 2019</div>
         <div>
-          <div class="edu-degree">BSc. Economics and Business Administration</div>
-          <div class="edu-school">Syddansk Universitet — International Business</div>
+          <div class="edu-degree">BSc, Economics and Business Administration</div>
+          <div class="edu-school">University of Southern Denmark — International Business</div>
           <div class="edu-desc">Bachelor's thesis: “Strategic Alliances in the Airline Industry.”</div>
         </div>
       </div>
       <div class="edu-item">
         <div class="edu-date">2013 — 2016</div>
         <div>
-          <div class="edu-degree">Højere Handelseksamen (HHX)</div>
-          <div class="edu-school">Svendborg Handelsgymnasium — Matematik og økonomi</div>
+          <div class="edu-degree">Higher Commercial Examination (HHX)</div>
+          <div class="edu-school">Svendborg Handelsgymnasium</div>
           <div class="edu-desc">Upper secondary specialization in mathematics and economics.</div>
         </div>
       </div>
@@ -724,47 +742,55 @@
     </div>
     <div class="skills-grid reveal">
       <div class="skill-card">
-        <div class="skill-cat">Languages &amp; scripting</div>
+        <div class="skill-cat">Code &amp; data</div>
         <div class="skill-list">
-          <span class="skill-pill">R</span><span class="skill-pill">VBA</span>
-          <span class="skill-pill">SQL</span><span class="skill-pill">Python</span>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">SQL</span>
+          <span class="skill-pill">R</span>
+          <span class="skill-pill">VBA</span>
+          <span class="skill-pill">Git / GitHub</span>
+          <span class="skill-pill">AWS (S3, Athena)</span>
+          <span class="skill-pill">Postman</span>
         </div>
       </div>
       <div class="skill-card">
         <div class="skill-cat">Automation &amp; tooling</div>
         <div class="skill-list">
-          <span class="skill-pill">Power Automate</span><span class="skill-pill">Power Query</span>
+          <span class="skill-pill">Claude Code</span>
+          <span class="skill-pill">APIs / MCPs</span>
+          <span class="skill-pill">AI Agents</span>
+          <span class="skill-pill">ETL Pipelines</span>
+          <span class="skill-pill">Power Automate</span>
+          <span class="skill-pill">Power Query</span>
           <span class="skill-pill">Excel (Advanced)</span>
-          <span class="skill-pill">ETL Pipelines</span><span class="skill-pill">APIs / MCPs</span>
-          <span class="skill-pill">AI Agents</span><span class="skill-pill">Claude Code</span>
         </div>
       </div>
       <div class="skill-card">
         <div class="skill-cat">Commercial systems</div>
         <div class="skill-list">
-          <span class="skill-pill">Pimberly (PIM)</span><span class="skill-pill">PriceEdge</span>
-          <span class="skill-pill">Tradeplace</span><span class="skill-pill">Icecat</span><span class="skill-pill">EPREL</span><span class="skill-pill">ERP</span>
+          <span class="skill-pill">SAP</span>
+          <span class="skill-pill">NAV</span>
+          <span class="skill-pill">Pimberly (PIM)</span>
+          <span class="skill-pill">Icecat (Content Platform)</span>
+          <span class="skill-pill">PriceEdge</span>
         </div>
       </div>
       <div class="skill-card">
-        <div class="skill-cat">Strategy &amp; approach</div>
+        <div class="skill-cat">Leadership &amp; approach</div>
         <div class="skill-list">
-          <span class="skill-pill">Design Thinking</span><span class="skill-pill">Pricing Strategy</span>
-          <span class="skill-pill">Process Automation</span>
-        </div>
-      </div>
-      <div class="skill-card">
-        <div class="skill-cat">Leadership</div>
-        <div class="skill-list">
-          <span class="skill-pill">Stakeholder Management</span><span class="skill-pill">Team Coaching</span>
+          <span class="skill-pill">Stakeholder Management</span>
+          <span class="skill-pill">Team Coaching</span>
           <span class="skill-pill">Technical Direction</span>
+          <span class="skill-pill">Design Thinking</span>
+          <span class="skill-pill">Planning &amp; Prioritization</span>
         </div>
       </div>
       <div class="skill-card">
         <div class="skill-cat">Certifications &amp; languages</div>
         <div class="skill-list">
           <span class="skill-pill">Harvard Online: Data Science, Modules 1–6 (2023)</span>
-          <span class="skill-pill">Danish — Native</span><span class="skill-pill">English — Full professional</span>
+          <span class="skill-pill">Danish (native)</span>
+          <span class="skill-pill">English (fluent)</span>
         </div>
       </div>
     </div>
@@ -775,7 +801,7 @@
   <div class="wrap">
     <div class="footer-top">
       <div>
-        <h2 class="footer-title">Let's talk <em>systems</em>,<br>data, or what's next.</h2>
+        <h2 class="footer-title">Let's talk <em>automation</em>,<br>data, or what's next.</h2>
         <p class="footer-sub">Open to conversations about commercial data, automation, and building tools that hold up in production.</p>
       </div>
       <div class="footer-contacts">
@@ -785,7 +811,6 @@
     </div>
     <div class="footer-bottom">
       <span>© 2026 Mikkel Bønnelykke Christensen · Aarhus, Denmark</span>
-      <span>Built with intent, not a template</span>
     </div>
   </div>
 </footer>
